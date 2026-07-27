@@ -7,6 +7,28 @@ agent: build
 
 Serena MCP（`mcp__serena__*`）のシンボリック解析ツールを使って、このプロジェクトのソースコード構造をトークン効率よく把握し、結果を `analysis/` フォルダに Markdown で残す。
 
+## 前提: Serena MCPが接続されていること
+
+このスキルは **Serena MCPが実際に利用可能な状態** を前提とする。実行前に必ず `mcp__serena__*` ツールが呼べるか確認する。
+
+もし `mcp__serena__*` ツールが利用不可（Tool not found 等）だった場合は、**手動解析にフォールバックせず、まずセットアップを直すこと**。以下を確認・修正する:
+
+1. `~/.config/opencode/opencode.jsonc` に Serena MCP 設定があるか（`mcp.serena.enabled = true`）
+2. 起動コマンドが以下の形式になっているか（`uvx` + `{cwd}` プレースホルダーはOpenCodeでは動かないことがある）
+    ```jsonc
+    "command": [
+      "/Users/takuromurakami/.local/bin/serena",
+      "start-mcp-server",
+      "--context", "claude-code",
+      "--project-from-cwd",
+      "--open-web-dashboard", "False"
+    ]
+    ```
+3. `pgrep -fla serena` で `--project-from-cwd` 付きプロセスが起動しているか
+4. OpenCode本体を一度落として再起動（MCP設定はプロセス起動時にしか読まれない）
+
+**MCPが繋がっていないのにReadやGrepで自力解析してレポートを書くのは禁止**。過去に「MCP解析済み」と書いておいて実は手動だった前例があるので、必ず「MCP経由か／不可なので中断」を明示する。
+
 ## 実行手順
 
 1. **Serena をアクティベート**
@@ -63,5 +85,6 @@ Serena MCP（`mcp__serena__*`）のシンボリック解析ツールを使って
 - **ソースコードは修正しない**。読み取り解析のみ
 - Serena のシンボリックツール優先。`Read` / `Grep` は補助的にのみ使う
 - ソースコードが1つも無いプロジェクトの場合は、仕様書のみを対象に「実装未着手」として1〜2章だけ埋めて保存する
+- **Serena MCPが利用不可なら手動解析せず中断**（冒頭の「前提」参照）。レポート冒頭に必ず「解析ツール: Serena MCP（`mcp__serena__*`）」の一文を残し、MCP経由であることを明示する
 
 引数: $ARGUMENTS
