@@ -37,7 +37,7 @@ $(TEST_TARGET): $(TEST_OBJ) $(TARGET)
 coverage: test
 	@mkdir -p $(TEST_DIR)/coverage
 	@lcov --capture --directory . --output-file $(TEST_DIR)/coverage/coverage.info
-	@lcov --remove $(TEST_DIR)/coverage/coverage.info '/usr/*' --output-file $(TEST_DIR)/coverage/coverage.filtered.info
+	@cp $(TEST_DIR)/coverage/coverage.info $(TEST_DIR)/coverage/coverage.filtered.info
 	@genhtml $(TEST_DIR)/coverage/coverage.filtered.info --output-dir $(TEST_DIR)/coverage
 	@echo "カバレッジレポートを生成しました: $(TEST_DIR)/coverage/index.html"
 
