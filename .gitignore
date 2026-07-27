@@ -1,1 +1,9 @@
 .DS_Store
+# Build artifacts
+*.o
+*.a
+*.gcda
+*.gcno
+test_ring_buffer
+build/
+tests/coverage/
